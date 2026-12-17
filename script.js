@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = "PASTE_YOUR_PHASE_2_WEB_APP_URL_HERE";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxcsWrZ3A-FmQ5J_lbTV--LjeICvOS4YLEmD169Z_SeCIK6wvIBU9w3xRCY9nZoqOM/exec";
 
 function cleanPhone(value) {
   return String(value || "").replace(/\D/g, "").slice(-10);
