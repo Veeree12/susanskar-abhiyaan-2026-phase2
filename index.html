@@ -1,22 +1,98 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Susanskar Abhiyaan – Phase 2</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 50px 20px;
-      background: #f4f7fb;
-    }
-    h1 { color: #174c8e; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Susanskar Abhiyaan 2026 Phase 2 - Login</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1>Susanskar Abhiyaan</h1>
-  <h2>Phase 2</h2>
-  <p>Welcome! The Phase 2 portal will be available soon.</p>
+<body class="login-page">
+  <main class="page-wrap">
+    <section class="hero">
+      <div class="hero-overlay">
+        <h1>LOGIN</h1>
+      </div>
+    </section>
+
+    <section class="card login-card">
+      <div id="registration-success-banner" class="message" style="color:#16733a; display:none; margin-bottom:15px;">
+        ✅ Registration successful! Please log in with your DOB and WhatsApp number.
+      </div>
+
+      <label for="dob">Date Of Birth</label>
+      <div class="input-wrap dob-wrap">
+        <span class="icon">▣</span>
+        <input
+          id="dob"
+          type="text"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="DD/MM/YYYY"
+          aria-label="Date of Birth"
+          autocomplete="bday"
+        >
+        <button
+          type="button"
+          class="calendar-btn"
+          onclick="openDOBPicker()"
+          aria-label="Choose date"
+        >
+          📅
+        </button>
+        <input
+          id="dobPicker"
+          type="date"
+          class="hidden-date-picker"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+      </div>
+
+      <label for="whatsapp">Whatsapp No.</label>
+      <div class="input-wrap">
+        <span class="icon">☎</span>
+        <input id="whatsapp" type="tel" inputmode="numeric" maxlength="10"
+               placeholder="Enter Whatsapp No.">
+      </div>
+
+      <button class="primary-btn" onclick="login()">LOGIN</button>
+
+      <p class="register-line">Not yet registered?
+        <a href="registration.html">Student Registration</a>
+      </p>
+      <div id="login-message" class="message"></div>
+
+      <div
+        id="register-highlight"
+        class="register-highlight"
+        style="display:none;"
+      >
+        <div class="register-highlight-title">
+          ⚠ Not Registered Yet?
+        </div>
+        <div class="register-highlight-text">
+          Please register first before trying to log in.
+        </div>
+        <a href="registration.html" class="register-now-btn">
+          REGISTER NOW
+        </a>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <div class="info-title">:: आयोजक ::</div>
+      <p>मारवाड़ी स्थापित</p>
+      <p>श्री चंद्रप्रभ जैन श्वेतांबर ट्रस्ट, बेलगावी </p>
+    </section>
+    <section class="info-card">
+      <div class="info-title">:: संपर्क ::</div>
+      <p>श्री अक्षय (गुरुजी)</p>
+      <p>72289 25483</p>
+      <p>सुशीलाबेन भंडारी</p>
+      <p>88807 12821</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
