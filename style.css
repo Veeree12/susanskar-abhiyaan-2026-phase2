@@ -1,0 +1,326 @@
+*{box-sizing:border-box}
+:root{
+  --brown:#4d3030;
+  --red:#9b0000;
+  --blue:#1976ed;
+  --cream:#fff0dd;
+  --page:#eef3fb;
+}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--brown)}
+button,input,select,textarea{font:inherit}
+.page-wrap{min-height:100vh;background:linear-gradient(#f9d9e4,#edf4ff);padding-bottom:30px}
+.hero{
+  height:365px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.65)),
+    url("hero.png") center/cover no-repeat;
+  border-radius:0 0 35px 35px;
+  position:relative;
+}
+.hero-overlay{position:absolute;inset:auto 0 28px;text-align:center}
+.hero-overlay h1{margin:0;font-size:58px;text-shadow:2px 3px 4px #777;color:#4b3030}
+.card{
+  width:min(80%,600px);margin:-5px auto 0;background:rgba(255,255,255,.9);
+  border-radius:20px;padding:34px 42px;box-shadow:0 8px 30px rgba(70,70,90,.12)
+}
+.login-card label{display:block;font-size:26px;font-weight:700;margin:0 0 14px}
+.input-wrap{
+  display:flex;align-items:center;background:#fff;border:1px solid #ddd;
+  border-radius:28px;padding:0 25px;margin-bottom:32px;height:78px;
+  box-shadow:0 4px 14px rgba(0,0,0,.05)
+}
+.input-wrap .icon{font-size:25px;color:var(--red);margin-right:20px}
+.input-wrap input{border:0;outline:0;width:100%;font-size:22px;color:#777;background:transparent}
+.primary-btn{
+  width:100%;height:78px;border:0;border-radius:25px;background:var(--blue);
+  color:white;font-weight:700;font-size:25px;box-shadow:0 8px 18px rgba(25,118,237,.25);cursor:pointer
+}
+.register-line{text-align:center;color:#aaa;font-size:17px;margin:28px 0 0}
+.register-line a{color:#111;font-weight:700;text-decoration:none}
+.message{text-align:center;font-weight:600;margin:15px 0 0;min-height:20px}
+.info-card{
+  width:min(80%,600px);margin:70px auto 0;background:#eaf2ff;border-radius:20px;
+  padding:28px;text-align:center;box-shadow:0 5px 20px rgba(70,70,90,.12)
+}
+.info-title{display:inline-block;background:#1976ed;color:white;padding:10px 18px;border-radius:16px;font-weight:700}
+.info-card p{font-size:20px;font-weight:700;line-height:1.45}
+
+.form-shell{
+  width:min(94%,1250px);margin:35px auto;background:rgba(255,255,255,0.94);border:2px solid #6d4b4b;
+  border-radius:30px;padding:55px 70px;box-shadow:0 5px 20px rgba(0,0,0,.08)
+}
+.form-shell h1{text-align:center;font-size:42px;margin:0 0 10px}
+.form-shell h2{text-align:center;font-size:27px;margin:0 0 45px}
+.form-shell hr{border:0;border-top:2px solid #765f5f;margin:34px 0 42px}
+.row{display:grid;gap:22px}.row.three{grid-template-columns:1fr 1fr 1fr}
+.field label{display:block;font-size:22px;font-weight:700;color:#555;margin-bottom:16px}
+.field input,.field select,.field textarea{
+  width:100%;border:0;outline:0;background:var(--cream);border-radius:15px;
+  padding:18px 16px;font-size:20px;color:#777
+}
+.field textarea{min-height:120px;resize:vertical}
+.dob-fields{display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:12px}
+.register-btn{
+  display:block;margin:10px auto 0;border:0;border-radius:35px;padding:16px 46px;
+  background:#a97880;color:white;font-weight:700;font-size:21px;cursor:pointer;
+  box-shadow:0 6px 15px rgba(100,60,70,.2)
+}
+@media(max-width:750px){
+  .hero{height:310px}.hero-overlay h1{font-size:45px}
+  .card{width:90%;padding:28px 25px}
+  .login-card label{font-size:22px}.input-wrap{height:68px}
+  .primary-btn{height:68px;font-size:22px}
+  .info-card{width:90%}
+  .form-shell{padding:35px 22px;border-radius:22px}
+  .form-shell h1{font-size:29px}.form-shell h2{font-size:22px}
+  .row.three{grid-template-columns:1fr}
+  .dob-fields{grid-template-columns:1fr 1fr 1fr}
+}
+/* =========================
+   STUDENT DASHBOARD
+   ========================= */
+
+.dashboard-page {
+  min-height: 100vh;
+  margin: 0;
+  padding: 25px 15px;
+  background: linear-gradient(180deg, #fff5f5, #eef4ff);
+}
+
+.dashboard {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+}
+
+.dashboard h1 {
+  text-align: center;
+  color: #4d3030;
+  font-size: 30px;
+  margin: 10px 0 5px;
+}
+
+.student-name {
+  text-align: center;
+  color: #777;
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.upload-card {
+  background: rgba(255,255,255,0.96);
+  border-radius: 20px;
+  padding: 22px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 18px rgba(60,60,80,0.12);
+}
+
+.upload-card h2 {
+  color: #4d3030;
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+.upload-card input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fafafa;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.upload-card button {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px;
+  background: #1976ed;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upload-card button:active {
+  transform: scale(0.98);
+}
+
+.upload-card p {
+  min-height: 20px;
+  text-align: center;
+  font-size: 14px;
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .dashboard-page {
+    padding: 18px 12px;
+  }
+
+  .dashboard h1 {
+    font-size: 27px;
+  }
+
+  .upload-card {
+    padding: 20px 15px;
+  }
+
+  .upload-card h2 {
+    font-size: 20px;
+  }
+    .registration-page {
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+  }
+}
+.registration-page {
+  min-height: 100vh;
+  background-image: url("registration-bg.png");
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-color: #ffffff;
+}
+/* DOB field with manual entry + calendar */
+.dob-wrap {
+  position: relative;
+}
+
+.dob-wrap #dob {
+  padding-right: 55px;
+}
+
+.calendar-btn {
+  position: absolute !important;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+}
+.hidden-date-picker {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  font-size: 1px !important;
+  background: transparent !important;
+  color: transparent !important;
+}
+/* =========================
+   POINTS INPUT
+========================= */
+
+.points-label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #4d3030;
+}
+
+.points-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fafafa;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.points-input:focus {
+  outline: none;
+  border-color: #1976ed;
+}
+
+.points-button {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 13px;
+  background: #555;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.points-button:active {
+  transform: scale(0.98);
+}
+.register-highlight {
+  margin-top: 15px;
+  padding: 18px;
+  background: #fff3cd;
+  border: 2px solid #ffca2c;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.register-highlight-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #8a5a00;
+  margin-bottom: 6px;
+}
+
+.register-highlight-text {
+  font-size: 15px;
+  color: #5f4b00;
+  margin-bottom: 14px;
+}
+
+.register-now-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: #e53935;
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.register-now-btn:hover {
+  background: #c62828;
+}
+
+.gift-selection-link {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 15px;
+  padding: 14px;
+  text-align: center;
+  background: #e8a52a;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.gift-selection-link:hover {
+  background: #c88916;
+}
